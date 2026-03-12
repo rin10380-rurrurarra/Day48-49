@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>점메추가 곧 디메추 - 메뉴 선택 해결사</title>
+    <meta name="description" content="오늘 뭐 먹을지 고민을 5초 만에 해결하는 메뉴 추천 웹 서비스">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header__container">
+            <h1 class="header__logo">점메추가 곧 디메추</h1>
+            <nav class="header__nav">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item"><a href="#" class="header__nav-link">추천받기</a></li>
+                    <li class="header__nav-item"><a href="#" class="header__nav-link">기록보기</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <h2 class="hero__title">오늘 뭐 먹을까요?</h2>
+            <div class="hero__search">
+                <input type="text" id="keyword-input" class="hero__input" placeholder="음식 키워드를 입력하세요 (예: 한식, 양식)">
+                <button id="recommend-btn" class="button button--primary">메뉴 추천</button>
+            </div>
+        </section>
+
+        <section class="menu-list">
+            <div id="menu-grid" class="menu-list__grid">
+                <!-- Recommended menu cards will be injected here -->
+            </div>
+        </section>
+
+        <section class="action">
+            <div class="action__container">
+                <button id="random-btn" class="button button--primary" disabled>랜덤 메뉴 선택</button>
+                <button id="refresh-btn" class="button button--secondary" disabled>다시 추천</button>
+                <button id="reset-btn" class="button button--secondary">초기화</button>
+            </div>
+        </section>
+
+        <section id="result-area" class="result" style="display: none;">
+            <div id="result-card" class="result-card">
+                <h2 class="result-card__label">오늘의 메뉴</h2>
+                <!-- Selected menu details will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <aside class="history">
+        <h3 class="history__title">최근 먹은 메뉴</h3>
+        <ul id="history-list" class="history__list">
+            <!-- History items will be injected here -->
+        </ul>
+    </aside>
+
+    <footer class="footer">
+        <p class="footer__text">&copy; 2024 점메추가 곧 디메추. All rights reserved.</p>
+    </footer>
+
+    <!-- Reset Verification Popup -->
+    <div id="reset-modal" class="modal" style="display: none;">
+        <div class="modal__content">
+            <p class="modal__message">정말 메뉴 추천을 초기화할까요?</p>
+            <div class="modal__actions">
+                <button id="cancel-reset" class="button button--secondary">취소</button>
+                <button id="confirm-reset" class="button button--primary">초기화</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
